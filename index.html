@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>PROJECT TAHNIK — Classified Birthday Operation</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#14253b;--line:#29415e;--green:#73f0b0;--gold:#ffd36a;--red:#ff6677;--white:#f4f7fb;--muted:#a9bad0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1b3555 0,#08111f 48%,#050a12 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #47705f;background:linear-gradient(135deg,#1d604c,#164332);color:#effff7;padding:13px 19px;border-radius:10px;font-weight:800;letter-spacing:.04em;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.15)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.secondary{background:#172a42;border-color:#3a5270}.danger{background:#482333;border-color:#9b455b}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px max(18px,calc((100vw - 1050px)/2));border-bottom:1px solid #263a52;background:#07111fe8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:950;letter-spacing:.15em;font-size:.88rem}.brand span{color:var(--green)}.status{font:700 .7rem ui-monospace,monospace;color:var(--green);border:1px solid #38644f;padding:7px 9px;border-radius:6px;letter-spacing:.12em}
+main{width:min(920px,calc(100% - 30px));margin:34px auto 80px}.screen{display:none;animation:enter .35s ease}.screen.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font:800 .72rem ui-monospace,monospace;letter-spacing:.2em;color:var(--green);text-transform:uppercase}.hero{text-align:center;padding:clamp(35px,8vw,85px) 15px 50px}.seal{width:88px;height:88px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;margin:0 auto 25px;color:var(--green);font:900 1.6rem ui-monospace,monospace;box-shadow:0 0 35px #73f0b033}.hero h1{font-size:clamp(2.4rem,8vw,5rem);line-height:.98;margin:16px 0;letter-spacing:-.055em}.hero h1 em{font-style:normal;color:var(--gold)}.lead{max-width:660px;margin:18px auto;color:#c5d2e2;font-size:1.08rem;line-height:1.7}.warning{margin:26px auto;padding:15px;border:1px solid #70404b;background:#2a1721;color:#ffb6bf;max-width:610px;border-radius:8px;font:700 .8rem ui-monospace,monospace;letter-spacing:.08em}
+.panel{background:linear-gradient(145deg,#12243a,#0c192a);border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 55px #0004}.panel h2{margin:7px 0 12px;font-size:clamp(1.5rem,4vw,2.2rem)}.muted{color:var(--muted);line-height:1.65}.center{text-align:center}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row.center{justify-content:center}.field{width:100%;max-width:420px;padding:14px 15px;border-radius:9px;border:1px solid #405a78;background:#081525;color:white;margin:10px 0 18px;outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #73f0b022}
+.progress-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 22px;color:var(--muted);font:700 .72rem ui-monospace,monospace}.bar{height:7px;background:#1a2c43;border-radius:20px;overflow:hidden;margin-bottom:25px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#c1f98a);width:0;transition:width .4s}
+.mission-tag{display:inline-block;color:var(--gold);font:800 .7rem ui-monospace,monospace;letter-spacing:.16em;border:1px solid #6d5b32;padding:7px 10px;border-radius:5px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px;margin:20px 0}.choice{background:#132740;border:1px solid #38516d;padding:17px;border-radius:11px;text-align:left;color:#f5f8fc;font-weight:700}.choice.selected{border-color:var(--green);background:#173d35}.feedback{min-height:28px;color:var(--gold);font-weight:700;margin:13px 0}.tiny{font-size:.78rem;color:var(--muted)}.pixel{font-family:ui-monospace,monospace;letter-spacing:.05em}.gridgame{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:390px;margin:22px auto}.block{aspect-ratio:1;border:1px solid #55704e;background:linear-gradient(145deg,#315d3d,#203d2c);font-size:2rem;border-radius:7px}.block.found{background:#3a4b67;border-color:var(--gold)}.big-number{font-size:2.8rem;color:var(--gold);font-weight:950}
+footer{text-align:center;color:#71849d;font: .7rem ui-monospace,monospace;padding:25px}
+.final-overlay{position:fixed;inset:0;z-index:20;background:#030711;display:none;overflow:auto;padding:28px 16px}.final-overlay.show{display:block;animation:flashin .22s ease}@keyframes flashin{from{opacity:0;filter:brightness(4)}to{opacity:1;filter:none}}
+.final-inner{max-width:900px;margin:25px auto;text-align:center}.final-inner h1{font-size:clamp(2.5rem,9vw,6rem);line-height:.95;color:var(--gold);margin:18px 0}.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}.wish{background:#13243a;border:1px solid #405777;border-radius:13px;padding:16px;animation:pop .45s both}.wish:nth-child(2){animation-delay:.08s}.wish:nth-child(3){animation-delay:.16s}.wish:nth-child(4){animation-delay:.24s}.wish:nth-child(5){animation-delay:.32s}@keyframes pop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+.wish .emoji{font-size:2rem}.wish strong{display:block;color:var(--green);margin:6px 0}.photo-box{border:2px dashed #607b9c;border-radius:14px;padding:18px;margin:25px auto;max-width:560px;background:#0d1b2c}.photo-box img{display:none;max-width:100%;max-height:340px;border-radius:10px;margin:12px auto}.message{font-size:1.05rem;line-height:1.85;color:#e3eaf3;max-width:700px;margin:22px auto}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.confetti i{position:absolute;top:-20px;width:9px;height:15px;background:var(--c);left:var(--x);animation:fall var(--d) linear var(--delay) forwards;transform:rotate(25deg)}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.85}}
+@media(max-width:520px){header{padding:13px 15px}.brand{font-size:.72rem}.status{font-size:.6rem}.hero{padding-top:45px}.row button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand">C.I.A. // <span>YOUTH OPERATIONS</span></div><div class="status">● CLASSIFIED // 008</div></header>
+<main>
+<section class="screen active" id="welcome">
+ <div class="hero">
+  <div class="seal">008</div><div class="kicker">Confidential birthday intelligence</div>
+  <h1>THIS IS A GIFT<br>FOR <em>SOMEONE.</em></h1>
+  <p class="lead">But this gift is <strong>NOT A NORMAL GIFT.</strong><br>This entire website has been created for one person — the birthday boy. Only the true birthday boy can pass the riddles, complete the games and unlock the surprises.</p>
+  <div class="warning">⚠ WARNING: IDENTITY VERIFICATION REQUIRED<br>ONLY THE TRUE BIRTHDAY BOY SHOULD PROCEED.</div>
+  <button onclick="go('identity')">ACCEPT THE MISSION →</button>
+ </div>
+</section>
+<section class="screen" id="identity">
+ <div class="panel center"><div class="mission-tag">SECURITY CLEARANCE // 01</div><h2>IDENTIFY YOURSELF, AGENT.</h2><p class="muted">The agency needs to confirm who has entered the headquarters.</p>
+ <input id="agentName" class="field" placeholder="Enter your name" autocomplete="off"><div class="feedback" id="nameFeedback"></div><button onclick="verifyName()">VERIFY IDENTITY</button></div>
+</section>
+<section class="screen" id="mission1">
+ <div class="progress-wrap"><span>OPERATION 01 / 04</span><span>DIAMOND DIVISION</span></div><div class="bar"><i style="width:25%"></i></div>
+ <div class="panel center"><div class="mission-tag">MINECRAFT INTELLIGENCE</div><h2>THE DIAMOND SEARCH</h2><p class="muted">A villager has hidden one diamond in the blocks below. Find it. Choose carefully, Agent.</p><div class="gridgame" id="diamondGrid"></div><div class="feedback" id="diamondFeedback">One diamond. Nine blocks. Good luck.</div><button class="secondary" onclick="resetDiamonds()">RESET BLOCKS</button></div>
+</section>
+<section class="screen" id="mission2">
+ <div class="progress-wrap"><span>OPERATION 02 / 04</span><span>FOOTBALL INTELLIGENCE</span></div><div class="bar"><i style="width:50%"></i></div>
+ <div class="panel"><div class="mission-tag">RONALDO & LAMINE YAMAL FILE</div><h2>THE FOOTBALL TEST</h2><p class="muted">Three quick questions. No VAR needed.</p><div id="footballQuestion"></div><div class="feedback" id="footballFeedback"></div><div class="row"><button onclick="checkFootball()">LOCK ANSWER</button><button class="secondary" id="nextFootball" onclick="nextFootball()" style="display:none">NEXT QUESTION →</button></div></div>
+</section>
+<section class="screen" id="mission3">
+ <div class="progress-wrap"><span>OPERATION 03 / 04</span><span>UNDERWATER UNIT</span></div><div class="bar"><i style="width:75%"></i></div>
+ <div class="panel center"><div class="mission-tag">AQUATIC OPERATION</div><h2>THE SWIMMING MEMORY TEST</h2><p class="muted">Memorise the objects that appear. Then choose the ones you saw.</p><div id="memoryStage"><div class="big-number" id="memoryCountdown">5</div><p class="muted">Memorise these poolside objects:</p><h2 id="memoryItems">🩱 🥽 🏊 🏖️</h2><button onclick="startMemoryChoices()">I'M READY</button></div><div id="memoryChoices" style="display:none"><p class="muted">Select all four objects you remember.</p><div class="choices" id="memoryButtons"></div><button onclick="checkMemory()">CHECK MEMORY</button></div><div class="feedback" id="memoryFeedback"></div></div>
+</section>
+<section class="screen" id="mission4">
+ <div class="progress-wrap"><span>OPERATION 04 / 04</span><span>THE SECRET LIBRARY</span></div><div class="bar"><i style="width:100%"></i></div>
+ <div class="panel"><div class="mission-tag">WIMPY KID // READING INTELLIGENCE</div><h2>THE LIBRARY RIDDLE</h2><p class="muted">Greg Heffley has left a riddle in his notebook. Read carefully.</p><blockquote style="border-left:3px solid var(--gold);padding:12px 18px;color:#fff;background:#0a1727;border-radius:5px;line-height:1.7">I have pages but I'm not a website. I have a spine but no bones. I can take you to another world without moving your feet. What am I?</blockquote><div class="choices" id="riddleChoices"><button class="choice" onclick="answerRiddle(this,false)">A. A swimming pool</button><button class="choice" onclick="answerRiddle(this,true)">B. A book</button><button class="choice" onclick="answerRiddle(this,false)">C. A football</button></div><div class="feedback" id="riddleFeedback"></div></div>
+</section>
+<section class="screen" id="ready">
+ <div class="panel center"><div class="seal">✓</div><div class="kicker">All operations completed</div><h2>AGENT TAHNIK — AUTHENTICATED</h2><p class="muted">Every test passed. Every mission completed. The final classified file is ready to open.</p><div class="warning">FINAL FILE // PERSONAL // BIRTHDAY CLASSIFICATION</div><button onclick="revealFinal()">OPEN THE FINAL FILE</button></div>
+</section>
+</main>
+<footer>PROJECT TAHNIK // THIS OPERATION IS FOR BIRTHDAY PURPOSES ONLY</footer>
+
+<div class="final-overlay" id="final">
+ <div class="final-inner">
+  <div class="kicker">FINAL AUTHENTICATION COMPLETE // AGENT 008</div>
+  <h1>HAPPY 8TH<br>BIRTHDAY,<br>AGENT TAHNIK!</h1>
+  <p style="font-size:1.1rem;color:#d9e6f4">THE WHOLE TEAM HAS A MESSAGE FOR YOU.</p>
+  <div class="wish-grid">
+   <div class="wish"><div class="emoji">⚽</div><strong>CRISTIANO RONALDO</strong>Keep working hard, believe in yourself and never stop chasing your dreams. Happy birthday!</div>
+   <div class="wish"><div class="emoji">⚽</div><strong>LAMINE YAMAL</strong>Keep enjoying the game, stay confident and have an amazing birthday!</div>
+   <div class="wish"><div class="emoji">⛏️</div><strong>STEVE</strong>May your next year be full of adventures, diamonds and brilliant discoveries!</div>
+   <div class="wish"><div class="emoji">🧑‍🌾</div><strong>THE VILLAGER</strong>Hrrmm! Happy birthday! May your day be legendary. Hrrmm!</div>
+   <div class="wish"><div class="emoji">📚</div><strong>GREG HEFFLEY</strong>Eight already? That's a pretty big deal. Have an awesome birthday!</div>
+  </div>
+  <div class="photo-box">
+   <div class="kicker">PERSONAL FILE // FROM YOUR FAMILY</div>
+   <p class="muted">Add your favourite photo together here. It stays on this device.</p>
+   <input type="file" id="photoInput" accept="image/*" class="field">
+   <img id="photoPreview" alt="Your birthday photo together">
+  </div>
+  <div class="panel" style="text-align:left">
+   <div class="kicker">A MESSAGE FROM YOUR OLDER BROTHER / COUSIN</div>
+   <h2 style="color:var(--gold)">A LITTLE SOMETHING TO REMEMBER</h2>
+   <p class="message">Dear Tahnik,<br><br>Happy 8th birthday! Always remember how special you are. Keep being curious, keep learning, keep reading, keep trying new things and never be afraid to make mistakes. Every great person starts by learning one little thing at a time.<br><br>Be kind to others, look after your little sister, respect your family and believe in what you can become. You don't have to be perfect or win every game to make us proud. What matters most is the person you are becoming: brave, thoughtful, kind and full of potential.<br><br>Keep dreaming big, Agent Tahnik. The world is full of things waiting for you to discover. I'm proud of you, and I hope your eighth year is full of laughter, adventures and wonderful memories.<br><br><strong>With lots of love — your older brother/cousin ❤️</strong></p>
+  </div>
+  <h2 style="font-size:clamp(2rem,7vw,4rem);color:var(--green);margin-top:35px">MISSION COMPLETE!</h2>
+  <p class="muted">Officially certified: THE ONE AND ONLY MR. TAHNIK.</p>
+  <button class="secondary" onclick="document.getElementById('final').classList.remove('show')">REVISIT THE BIRTHDAY FILE</button>
+ </div>
+ <div class="confetti" id="confetti"></div>
+</div>
+<script>
+let footballIndex=0, footballCorrect=false, memorySelected=new Set();
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function verifyName(){let v=document.getElementById('agentName').value.trim().toLowerCase();let f=document.getElementById('nameFeedback');if(v.includes('tahnik')){f.textContent='IDENTITY CONFIRMED. WELCOME, AGENT TAHNIK.';setTimeout(()=>go('mission1'),900)}else{f.textContent='ACCESS DENIED. HINT: THE BIRTHDAY BOY IS MR. TAHNIK.'}}
+const diamonds=['⬛','⬛','⬛','⬛','⬛','⬛','⬛','⬛','⬛'];let diamondAt=Math.floor(Math.random()*9),found=false;
+function drawDiamonds(){let g=document.getElementById('diamondGrid');g.innerHTML='';diamonds.forEach((_,i)=>{let b=document.createElement('button');b.className='block';b.textContent='?';b.onclick=()=>{if(found||b.disabled)return;if(i===diamondAt){b.textContent='💎';b.classList.add('found');found=true;document.getElementById('diamondFeedback').textContent='DIAMOND FOUND! The Villager is impressed. Mission complete!';setTimeout(()=>go('mission2'),1200)}else{b.textContent='🪨';b.disabled=true;document.getElementById('diamondFeedback').textContent='Just stone! Try another block, Agent.'}};g.appendChild(b)})}
+function resetDiamonds(){diamondAt=Math.floor(Math.random()*9);found=false;drawDiamonds();document.getElementById('diamondFeedback').textContent='One diamond. Nine blocks. Good luck.'}drawDiamonds();
+const football=[{q:'Which country does Cristiano Ronaldo represent in international football?',a:['Portugal','Brazil','Spain'],c:0},{q:'Which club does Lamine Yamal play for?',a:['Real Madrid','FC Barcelona','Manchester City'],c:1},{q:'What is it called when a player scores three goals in one match?',a:['Hat-trick','Corner kick','Throw-in'],c:0}];
+function renderFootball(){let q=football[footballIndex];document.getElementById('footballQuestion').innerHTML='<h3>'+(footballIndex+1)+'. '+q.q+'</h3><div class="choices">'+q.a.map((a,i)=>`<button class="choice" data-i="${i}" onclick="selectFootball(this)">${a}</button>`).join('')+'</div>';document.getElementById('footballFeedback').textContent='';document.getElementById('nextFootball').style.display='none';footballCorrect=false}
+function selectFootball(b){document.querySelectorAll('#footballQuestion .choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');footballCorrect=Number(b.dataset.i)===football[footballIndex].c}
+function checkFootball(){let selected=document.querySelector('#footballQuestion .selected');let f=document.getElementById('footballFeedback');if(!selected){f.textContent='Choose an answer first, Agent.';return}if(footballCorrect){f.textContent='GOOOAL! Correct answer!';document.getElementById('nextFootball').style.display='inline-block'}else{f.textContent='Saved by the goalkeeper! Try another answer.'}}
+function nextFootball(){footballIndex++;if(footballIndex===football.length){go('mission3')}else renderFootball()}renderFootball();
+const memoryOptions=['🥽 Goggles','🏊 Swimmer','🩴 Flip-flops','🏖️ Beach ball','🍕 Pizza','🚗 Car'];const memoryCorrect=['🥽 Goggles','🏊 Swimmer','🩴 Flip-flops','🏖️ Beach ball'];
+function startMemoryChoices(){document.getElementById('memoryStage').style.display='none';document.getElementById('memoryChoices').style.display='block';let c=document.getElementById('memoryButtons');c.innerHTML='';memoryOptions.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>{if(memorySelected.has(o)){memorySelected.delete(o);b.classList.remove('selected')}else{memorySelected.add(o);b.classList.add('selected')}};c.appendChild(b)})}
+function checkMemory(){let ok=memoryCorrect.every(x=>memorySelected.has(x))&&memorySelected.size===4;let f=document.getElementById('memoryFeedback');if(ok){f.textContent='PERFECT MEMORY! Underwater operation complete.';setTimeout(()=>go('mission4'),1100)}else{f.textContent='Not quite! Try again — you can do it.';memorySelected.clear();document.querySelectorAll('#memoryButtons .choice').forEach(b=>b.classList.remove('selected'))}}
+function answerRiddle(b,ok){document.querySelectorAll('#riddleChoices button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');let f=document.getElementById('riddleFeedback');if(ok){f.textContent='CORRECT! Greg would be impressed. All missions complete.';setTimeout(()=>go('ready'),1100)}else{f.textContent='Not that one, Agent. Think about something you love to read!'}}
+function revealFinal(){let f=document.getElementById('final');f.classList.add('show');makeConfetti();window.scrollTo(0,0)}
+function makeConfetti(){let c=document.getElementById('confetti');c.innerHTML='';for(let i=0;i<100;i++){let p=document.createElement('i');p.style.setProperty('--x',Math.random()*100+'%');p.style.setProperty('--d',(2.5+Math.random()*3)+'s');p.style.setProperty('--delay',Math.random()*.8+'s');p.style.setProperty('--c',['#73f0b0','#ffd36a','#ff6677','#72b7ff','#c69bff'][i%5]);c.appendChild(p)}}
+document.getElementById('photoInput').addEventListener('change',e=>{let file=e.target.files[0];if(!file)return;let url=URL.createObjectURL(file);let img=document.getElementById('photoPreview');img.src=url;img.style.display='block'});
+</script>
+</body></html>
